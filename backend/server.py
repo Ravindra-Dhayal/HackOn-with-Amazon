@@ -3,6 +3,7 @@ from flask_cors import CORS
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
+from backend.config import get_db_connection, get_email_config
 import pandas as pd
 import numpy as np
 import mysql.connector
@@ -82,39 +83,26 @@ def load_model():
     df_col=['user_id', 'transaction_amount', 'payment_method',  'date','success/failure']
     offers_df_col=['payment_method', 'start_date', 'end_date',  'cashbacks', 'charges']
 
-    mydb=mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Ravindra@2004",
-        database="hackonamazon",
-    )
+    mydb = get_db_connection()
+    mycursor = None
 
-    mycursor=mydb.cursor()
-    mycursor.execute("SELECT * FROM transaction")
-    myresult=mycursor.fetchall()
+    try:
+        mycursor = mydb.cursor()
 
-    df = pd.DataFrame(columns=df_col)
+        mycursor.execute("SELECT * FROM transaction")
+        transaction_rows = mycursor.fetchall()
 
-    for x in myresult:
-        new_data = pd.DataFrame([x],columns=df_col)
-        df = pd.concat([df, new_data], ignore_index=True)
+        mycursor.execute("SELECT * FROM offers")
+        offer_rows = mycursor.fetchall()
 
-    mydb=mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Ravindra@2004",
-        database="hackonamazon",
-    )
+    finally:
+        if mycursor is not None:
+            mycursor.close()
 
-    mycursor=mydb.cursor()
-    mycursor.execute("SELECT * FROM offers")
-    myresult=mycursor.fetchall()
+        mydb.close()
 
-    offers_df = pd.DataFrame(columns=offers_df_col)
-
-    for x in myresult:
-        new_data = pd.DataFrame([x],columns=offers_df_col)
-        offers_df = pd.concat([offers_df, new_data],    ignore_index=True)
+    df = pd.DataFrame(transaction_rows, columns=df_col)
+    offers_df = pd.DataFrame(offer_rows, columns=offers_df_col)
 
 
     payment_method_counts = df.groupby(['user_id',  'payment_method']).size().reset_index(name='count')
@@ -266,9 +254,12 @@ def prediction_fun(transaction):
     return final_method
 
 def send_email_notifications(notifications):
-    email_sender = 'amazonhackon@gmail.com'
-    email_receiver = 'hackonamazon04@gmail.com'
-    email_password = 'samplepassword' # Add password here
+    email_config = get_email_config()
+
+    email_sender = email_config["sender"]
+    email_receiver = email_config["receiver"]
+    email_password = email_config["password"]
+
     subject = 'Budget Notification'
     body = "\n".join(notifications)
 
@@ -279,45 +270,58 @@ def send_email_notifications(notifications):
     em.set_content(body)
 
     context = ssl.create_default_context()
+
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=context) as smtp:
         smtp.login(email_sender, email_password)
-        smtp.sendmail(email_sender, email_receiver, em.as_string())
-
+        smtp.send_message(em)
 # Function to check budget limit
 def check_budget_limit(user_id):
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Ravindra@2004",
-        database="hackonamazon"
-    )
-    mycursor = mydb.cursor()
+    mydb = get_db_connection()
+    mycursor = None
+    notifications = []
 
-    mycursor.execute("SELECT amount, spend_amount FROM budget WHERE user_id = %s", (user_id,))
-    budget_info = mycursor.fetchone()
+    try:
+        mycursor = mydb.cursor()
 
-    if budget_info:
-        amount = budget_info[0]
-        spend_amount = budget_info[1]
+        mycursor.execute(
+            "SELECT amount, spend_amount FROM budget WHERE user_id = %s",
+            (user_id,)
+        )
 
-        if amount > 0:
-            spend_percent = (spend_amount / amount) * 100
+        budget_info = mycursor.fetchone()
 
-            notifications = []
+        if budget_info:
+            amount, spend_amount = budget_info
 
-            if spend_percent >= 100:
-                notifications.append("100% of the budget limit has been used. No remaining budget.")
-            if spend_percent < 100 and spend_percent > 90:
-                notifications.append(f"90% of the budget limit has been used. Remaining budget: ${amount - spend_amount:.2f}")
-            if spend_amount < 90 and spend_percent > 50:
-                notifications.append(f"50% of the budget limit has been used. Remaining budget: ${amount - spend_amount:.2f}")
+            if amount > 0:
+                spend_percent = (spend_amount / amount) * 100
+                remaining_budget = amount - spend_amount
 
-            if notifications:
-                send_email_notifications(notifications)
+                if spend_percent >= 100:
+                    notifications.append(
+                        "100% of the budget limit has been used. No remaining budget."
+                    )
 
-    mycursor.close()
-    mydb.close()
+                elif spend_percent > 90:
+                    notifications.append(
+                        f"90% of the budget limit has been used. "
+                        f"Remaining budget: ${remaining_budget:.2f}"
+                    )
 
+                elif spend_percent > 50:
+                    notifications.append(
+                        f"50% of the budget limit has been used. "
+                        f"Remaining budget: ${remaining_budget:.2f}"
+                    )
+
+    finally:
+        if mycursor is not None:
+            mycursor.close()
+
+        mydb.close()
+
+    if notifications:
+        send_email_notifications(notifications)
 # Route to accept the total amount in the cart
 @app.route('/api/data', methods=["POST","GET"])
 def get_data():
@@ -346,141 +350,318 @@ def predict_payment_method():
 # Route to fetch budget limit
 @app.route('/getBudgetLimit', methods=['POST'])
 def get_budget_limit():
-    if request.method == 'POST':
-        data = request.get_json()
-        user_id = data.get('user_id')
+    data = request.get_json(silent=True) or {}
+    user_id = data.get('user_id')
 
-        mydb = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Ravindra@2004",
-            database="hackonamazon"
-        )
-        
+    if user_id is None:
+        return jsonify({'error': 'user_id is required'}), 400
+
+    mydb = None
+    mycursor = None
+
+    try:
+        mydb = get_db_connection()
         mycursor = mydb.cursor()
-        mycursor.execute("SELECT amount, spend_amount FROM budget WHERE user_id = %s", (user_id,))
+
+        mycursor.execute(
+            "SELECT amount, spend_amount FROM budget WHERE user_id = %s",
+            (user_id,)
+        )
+
         budget_info = mycursor.fetchone()
 
-        mycursor.close()
-        mydb.close()
-
         if budget_info:
-            budget_limit = budget_info[0]
-            spend_amount = budget_info[1]
-            return jsonify({'budget_limit': budget_limit, 'spend_amount': spend_amount})
-        else:
-            return jsonify({'error': 'Budget limit not found'})
-    else:
-        return jsonify({'error': 'Method not allowed'})
+            return jsonify({
+                'budget_limit': budget_info[0],
+                'spend_amount': budget_info[1]
+            })
+
+        return jsonify({'error': 'Budget limit not found'}), 404
+
+    except Exception:
+        app.logger.exception("Error fetching budget limit")
+        return jsonify({'error': 'Unable to fetch budget limit'}), 500
+
+    finally:
+        if mycursor is not None:
+            mycursor.close()
+
+        if mydb is not None:
+            mydb.close()
 
 #Route to set/update budget limit
 @app.route('/budgetLimit', methods=['POST'])
 def setBudgetLimit():
-    if request.method == 'POST':
-        mydb = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Ravindra@2004",
-            database="hackonamazon"
-        )
-        data = request.get_json()
-        user_id = data.get('user_id')
-        amount = data.get('amount')
-        valid_till = data.get('valid_till')
+    data = request.get_json(silent=True) or {}
 
+    user_id = data.get('user_id')
+    amount = data.get('amount')
+    valid_till = data.get('valid_till')
+
+    if user_id is None or amount is None or not valid_till:
+        return jsonify({
+            'error': 'user_id, amount and valid_till are required'
+        }), 400
+
+    try:
+        amount = float(amount)
+
+        if amount <= 0:
+            return jsonify({'error': 'Budget amount must be positive'}), 400
+
+    except (ValueError, TypeError):
+        return jsonify({'error': 'Invalid budget amount'}), 400
+
+    mydb = None
+    mycursor = None
+
+    try:
+        mydb = get_db_connection()
         mycursor = mydb.cursor()
-        mycursor.execute("SELECT * FROM budget WHERE user_id = %s", (user_id,))
+
+        mycursor.execute(
+            "SELECT * FROM budget WHERE user_id = %s",
+            (user_id,)
+        )
+
         existing_budget = mycursor.fetchone()
 
         if existing_budget:
-            mycursor.execute("UPDATE budget SET amount = %s, valid_till = %s WHERE user_id = %s",
-                             (amount, valid_till, user_id))
+            mycursor.execute(
+                """
+                UPDATE budget
+                SET amount = %s, valid_till = %s
+                WHERE user_id = %s
+                """,
+                (amount, valid_till, user_id)
+            )
         else:
-            mycursor.execute("INSERT INTO budget (user_id, amount, valid_till) VALUES (%s, %s, %s)",
-                             (user_id, amount, valid_till))
+            mycursor.execute(
+                """
+                INSERT INTO budget (user_id, amount, valid_till)
+                VALUES (%s, %s, %s)
+                """,
+                (user_id, amount, valid_till)
+            )
 
         mydb.commit()
-        mycursor.close()
 
         return jsonify({'message': 'success'})
+
+    except Exception:
+        if mydb is not None:
+            mydb.rollback()
+
+        app.logger.exception("Error setting budget limit")
+        return jsonify({'error': 'Unable to update budget limit'}), 500
+
+    finally:
+        if mycursor is not None:
+            mycursor.close()
+
+        if mydb is not None:
+            mydb.close()
 
 @app.route('/resetBudget', methods=['POST'])
 def reset_budget():
-    if request.method == 'POST':
-        data = request.get_json()
-        user_id = data.get('user_id')
+    data = request.get_json(silent=True) or {}
+    user_id = data.get('user_id')
 
-        mydb = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Ravindra@2004",
-            database="hackonamazon"
-        )
-        
+    if user_id is None:
+        return jsonify({'error': 'user_id is required'}), 400
+
+    mydb = None
+    mycursor = None
+
+    try:
+        mydb = get_db_connection()
         mycursor = mydb.cursor()
-        mycursor.execute("DELETE FROM budget WHERE user_id = %s", (user_id,))
-        mydb.commit()
 
-        mycursor.close()
-        mydb.close()
+        mycursor.execute(
+            "DELETE FROM budget WHERE user_id = %s",
+            (user_id,)
+        )
+
+        mydb.commit()
 
         return jsonify({'message': 'success'})
 
-@app.route('/checkout', methods = ['POST','GET'])
+    except Exception:
+        if mydb is not None:
+            mydb.rollback()
+
+        app.logger.exception("Error resetting budget")
+        return jsonify({'error': 'Unable to reset budget'}), 500
+
+    finally:
+        if mycursor is not None:
+            mycursor.close()
+
+        if mydb is not None:
+            mydb.close()
+
+
+@app.route('/checkout', methods=['POST'])
 def checkout():
-    if request.method == 'POST':
-        items = request.json['cartItems']
-        paymentMethod = request.json['paymentMethod']
-        print(items)
-        # print(request)
-        print(paymentMethod)
+    data = request.get_json(silent=True) or {}
 
-        mydb=mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Ravindra@2004",
-            database="hackonamazon",
+    items = data.get('cartItems')
+    payment_method = data.get('paymentMethod')
+
+    allowed_payment_methods = {
+        'UPI',
+        'EMI',
+        'Debit Card',
+        'Credit Card',
+        'Net Banking',
+        'COD'
+    }
+
+    if not isinstance(items, dict):
+        return jsonify({'error': 'Invalid cart data'}), 400
+
+    if not isinstance(payment_method, str) or payment_method not in allowed_payment_methods:
+        return jsonify({'error': 'Invalid payment method'}), 400
+
+    valid_product_ids = {str(product['id']) for product in PRODUCTS}
+
+    if not set(items.keys()).issubset(valid_product_ids):
+        return jsonify({'error': 'Cart contains unknown products'}), 400
+
+    validated_items = []
+    total_amount = 0
+
+    for product in PRODUCTS:
+        product_id = str(product['id'])
+        quantity = items.get(product_id, 0)
+
+        if isinstance(quantity, bool) or not isinstance(quantity, int):
+            return jsonify({'error': 'Invalid product quantity'}), 400
+
+        if quantity < 0:
+            return jsonify({'error': 'Product quantity cannot be negative'}), 400
+
+        if quantity > 0:
+            line_total = product['price'] * quantity
+            total_amount += line_total
+
+            validated_items.append({
+                'product': product,
+                'quantity': quantity,
+                'amount': line_total
+            })
+
+    if not validated_items:
+        return jsonify({'error': 'Cart is empty'}), 400
+
+    mydb = None
+    mycursor = None
+    lock_acquired = False
+
+    try:
+        mydb = get_db_connection()
+        mycursor = mydb.cursor()
+
+        # Prevent concurrent requests from generating duplicate order IDs.
+        mycursor.execute(
+            "SELECT GET_LOCK('hackonamazon_order_id_lock', 10)"
         )
 
-        mycursor=mydb.cursor()
+        lock_result = mycursor.fetchone()
+
+        if not lock_result or lock_result[0] != 1:
+            return jsonify({'error': 'Checkout is busy. Please try again.'}), 503
+
+        lock_acquired = True
+
         mycursor.execute("SELECT MAX(`Order ID`) FROM orders")
-        myresult = mycursor.fetchone()
-        last_order_id = myresult[0]
-        mydb.close()
+        last_order_id = mycursor.fetchone()[0] or 0
 
-        mydb=mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="Ravindra@2004",
-            database="hackonamazon",
+        current_date = datetime.datetime.now()
+
+        for item in validated_items:
+            last_order_id += 1
+
+            product = item['product']
+
+            mycursor.execute(
+                """
+                INSERT INTO orders (
+                    `Order ID`,
+                    `Product Name`,
+                    `Category`,
+                    `Purchase Date`,
+                    `Amount (USD)`,
+                    `Quantity`,
+                    `Payment Method`,
+                    `Savings (USD)`,
+                    `Bank Name`,
+                    `Card Type`
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """,
+                (
+                    last_order_id,
+                    product['name'],
+                    product['category'],
+                    current_date,
+                    item['amount'],
+                    item['quantity'],
+                    payment_method,
+                    10,
+                    None,
+                    None
+                )
+            )
+
+        formatted_date = current_date.strftime("%Y-%m-%d")
+
+        mycursor.execute(
+            """
+            UPDATE budget
+            SET spend_amount = spend_amount + %s
+            WHERE user_id = 1 AND valid_till >= %s
+            """,
+            (total_amount, formatted_date)
         )
 
-        mycursor=mydb.cursor()
-        totalAmt = 0
-        for i in range(1,9):
-            if items[str(i)] == 0:
-                continue
-            current_date = datetime.datetime.now()
-            formatted_date = str(current_date.strftime("%Y-%m-%d %H:%M:%S"))
-            
-            sql = "INSERT INTO orders VALUES (%s, %s, %s, %s, %s, %s, NULL, %s, NULL, NULL)"
-            values = (str(last_order_id+1), PRODUCTS[i-1]['name'], PRODUCTS[i-1]['category'], formatted_date, str(PRODUCTS[i-1]['price']*items[str(i)]), str(items[str(i)]), str(10))
-            totalAmt += PRODUCTS[i-1]['price']*items[str(i)]
-            for i in values:
-                print(i)
-            mycursor.execute(sql,values)
-            mydb.commit()
-            last_order_id += 1
-        current_date = datetime.datetime.now()
-        formatted_date = str(current_date.strftime("%Y-%m-%d"))
-        mycursor.execute("UPDATE Budget SET spend_amount = spend_amount + %s WHERE user_id = 1 AND valid_till >= %s",(totalAmt,formatted_date))
+        # Commit all order and budget changes together.
         mydb.commit()
+
+    except Exception:
+        if mydb is not None:
+            mydb.rollback()
+
+        app.logger.exception("Checkout failed")
+
+        return jsonify({'error': 'Checkout failed. Please try again.'}), 500
+
+    finally:
+        if lock_acquired and mycursor is not None:
+            try:
+                mycursor.execute(
+                    "SELECT RELEASE_LOCK('hackonamazon_order_id_lock')"
+                )
+                mycursor.fetchone()
+            except Exception:
+                app.logger.exception("Unable to release order ID lock")
+
+        if mycursor is not None:
+            mycursor.close()
+
+        if mydb is not None:
+            mydb.close()
+
+    # Notifications happen after the transaction has committed.
+    try:
         check_budget_limit(1)
-        mydb.close()
-        
-        return jsonify({'message' : 'checkout successful'})
-    else:
-        return jsonify({'message' : 'data not recieved'})
+    except Exception:
+        app.logger.exception("Budget notification failed after checkout")
+
+    return jsonify({
+        'message': 'checkout successful',
+        'total_amount': total_amount
+    }), 200
 
 
 if __name__ == '__main__':
