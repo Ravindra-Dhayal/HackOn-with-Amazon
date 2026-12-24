@@ -1,0 +1,186 @@
+[
+  {
+    "question": "Explain all cashback rates and excluded transaction categories for the Amazon Pay ICICI Bank Credit Card.",
+    "answer": "**Cash‑back rates**\n\n| Category | Rate |\n|----------|------|\n| Purchases on **Amazon.in** | **1 %** cashback (in the form of Amazon Pay Gift Cards) |\n| Purchases on **other Amazon marketplaces** (Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, Amazon.co.jp) | **1 %** cashback (in the form of Amazon Pay Gift Cards) |\n\n*Sources: [chunk_0013], [chunk_0166]*  \n\n**Excluded transaction categories**\n\nThe card does **not** earn cashback on the following:\n\n1. **EMI‑related purchases** – transactions made on EMIs, or purchases that are later converted to EMIs.  \n2. **Fuel spends** – purchases of petrol or diesel.  \n3. **Amazon Business transactions** – purchases made on amazon.in/business.  \n4. **Physical and digital gold** – purchases of gold on Amazon.in.  \n\n*Sources: [chunk_0008], [chunk_0161]*  \n\nThese exclusions apply to all purchases, regardless of the marketplace. All other eligible purchases earn the 1 % cashback rate.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "start_index": 8426,
+        "distance": 0.21487191319465637,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0166",
+        "source": "Data.txt",
+        "start_index": 116064,
+        "distance": 0.21487191319465637,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0008",
+        "source": "Data.txt",
+        "start_index": 5332,
+        "distance": 0.22053006291389465,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0161",
+        "source": "Data.txt",
+        "start_index": 112970,
+        "distance": 0.22053006291389465,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "baseline"
+    }
+  },
+  {
+    "question": "What are the conditions and restrictions for raising a BBPS complaint for a transaction made outside Amazon?",
+    "answer": "For a bill‑payment transaction that was made **outside of Amazon**, you can only file a BBPS complaint if:\n\n1. **The mobile number used for the transaction matches the mobile number registered with your Amazon account** – otherwise the complaint cannot be submitted.  \n2. **Only one complaint can be raised for a single BBPS reference number** – you cannot file multiple complaints for the same reference.  \n3. **Amazon does not process or notify you about the resolution of the complaint** – the complaint is handled by NPCI‑appointed operating units, and Amazon will not send any notification when it is resolved.  \n\nThese conditions and restrictions are outlined in the knowledge base. [chunk_0007]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0007",
+        "source": "Data.txt",
+        "start_index": 4439,
+        "distance": 0.23817721009254456,
+        "content": "BBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number.\nIf you are raising a complaint for a transaction done outside Amazon, you will be able to raise a complaint for a BBPS reference number only if the mobile number associated with the transaction matches the mobile number registered with Amazon.\nPlease note that Amazon does not look into these complaints and will not be sending any notification when the complaint gets resolved.\nIs there any purchase limit for the bill payment?\nYes. Only bill payments of up to the value of ₹ 50,000 are permitted on Amazon. If multiple bill payment orders are placed through the same Amazon account or multiple Amazon accounts amounting to unfair usage of the bill payment system, we reserve the right at our sole discretion to cancel any bill payment order without prior notice."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0006",
+        "source": "Data.txt",
+        "start_index": 3732,
+        "distance": 0.3248746991157532,
+        "content": "Why do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen\nBBPS is a National Payment Corporation of India (NPCI) initiative. It enables interoperable bill payment services to customers and provides instant payment confirmation\nNPCI, as the central unit, also undertakes clearing and settlement activities related to transactions routed through BBPS\nCan I raise a complaint about the biller?\nPlease enter your BBPS reference number, select the issue code, describe the issue and submit a complaint at this link. Complaints are resolved by NPCI appointed operating units and the SLA ranges from 4-7 working days.\nBBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0005",
+        "source": "Data.txt",
+        "start_index": 3048,
+        "distance": 0.38187888264656067,
+        "content": "Incorrect authenticator details like account no, customer ID and so on.\nLate payment fee not added to the outstanding bill amount.\nTechnical issues at the biller's end\nThe payment is successful, however my biller states that the bill is outstanding.\nSome billers take up to 3 business days from the date of transaction on Amazon.in to confirm payment receipt.\nIf the payment has still not been accepted after 3 business days, the transaction will be cancelled and a refund will be processed to your account.\nRefunds to Amazon Pay balance will be instant, while refunds for payments made using other payment methods may take up to 2-4 business days, depending upon your bank's policy.\nWhy do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0105",
+        "source": "Data.txt",
+        "start_index": 71184,
+        "distance": 0.4118148386478424,
+        "content": "UPI Transaction issues\n\nNote: UPI is currently available in Amazon.in app and other third party apps/websites that support UPI. You cannot pay with it on Amazon mobile browser and Amazon desktop browser.\nSometimes your UPI transaction could fail due to:"
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "baseline"
+    }
+  },
+  {
+    "question": "Compare refund timelines for unsuccessful bill payments and returned prepaid product orders for Amazon Pay balance, credit cards and UPI.",
+    "answer": "I’m sorry, but the knowledge base does not contain any information about refund timelines for **unsuccessful bill payments**.  \nFor **returned prepaid product orders** the refund timelines are:\n\n| Payment method | Refund time‑frame |\n|----------------|-------------------|\n| Amazon Pay balance | Up to 4 hours【chunk_0143】 |\n| Credit card / Debit card | Up to 5 working days【chunk_0143】 |\n| UPI‑linked bank account | Up to 5 working days【chunk_0143】 |\n\nSince the requested comparison for bill payments is not covered in the provided context, I can’t provide that part of the comparison.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0143",
+        "source": "Data.txt",
+        "start_index": 98603,
+        "distance": 0.22451435029506683,
+        "content": "Once we receive your return or the seller notifies us of receipt of return, as the case may be, a refund is issued to the original payment method (in case of pre-paid transactions) or to your bank account / as Amazon Pay balance (in case of Pay on Delivery orders).\n\nRefund Timelines:\n\nThe refund time period for different modes of payments is provided below.\n\nAvailable refund method\tRefund Time-frame\nFBA orders (After the return is received by Amazon)\tSeller-Fulfilled orders (After seller notifies Amazon of receipt of return)\nPrepaid Orders\nAmazon Pay Balance*\tUp to 4 hours\nCredit Card/ Debit Card\tUp to 5 Working Days\tUp to 5 Working Days\nNet Banking Account (Credited to Bank Account)\nUPI Linked Bank Account\tUp to 5 Working Days\nPay on Delivery Orders\nNEFT to Bank Account\tUp to 5 Working Days\tUp to 5 Working Days\nAmazon Pay Balance*\tUp to 4 hours\nPaper Cheque\tUp to 10 Working Days"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0144",
+        "source": "Data.txt",
+        "start_index": 99498,
+        "distance": 0.2255856692790985,
+        "content": "*Amazon Pay balance is a sum of all balances associated with Amazon Gift Cards in your Amazon.in account. Amazon Gift Cards are issued by Pine labs Private Limited under the brand name of Qwikcilver and are subject to the Amazon Gift Card Terms and Conditions.\n\nIf the standard time-frame as mentioned in the above table has expired and you have still not received the refund, please contact your credit or debit card issuer or your bank for more information. Refunds will not be processed in cash. Refunds can be processed via paper cheque only in exceptional cases.\n\nIf Credit/Debit card that was used to place the order is no longer active or is expired, please contact us for assistance.\n\nNote: International customers would need to reach out to our Customer Service team to get refunds for their purchase. The refund would be made to the original payment method/instrument used to make the initial purchase.\nFor Seller-Fulfilled orders:"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0150",
+        "source": "Data.txt",
+        "start_index": 104650,
+        "distance": 0.2255856692790985,
+        "content": "*Amazon Pay balance is a sum of all balances associated with Amazon Gift Cards in your Amazon.in account. Amazon Gift Cards are issued by Pine labs Private Limited under the brand name of Qwikcilver and are subject to the Amazon Gift Card Terms and Conditions.\n\nIf the standard time-frame as mentioned in the above table has expired and you have still not received the refund, please contact your credit or debit card issuer or your bank for more information. Refunds will not be processed in cash. Refunds can be processed via paper cheque only in exceptional cases.\n\nIf Credit/Debit card that was used to place the order is no longer active or is expired, please contact us for assistance.\n\nNote: International customers would need to reach out to our Customer Service team to get refunds for their purchase. The refund would be made to the original payment method/instrument used to make the initial purchase.\nFor Seller-Fulfilled orders:"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0149",
+        "source": "Data.txt",
+        "start_index": 103666,
+        "distance": 0.2441694438457489,
+        "content": "Note: The seller will not refund the shipping cost incurred in case of remorse returns.\n\nOnce we receive your return or the seller notifies us of receipt of return, as the case may be, a refund is issued to the original payment method (in case of pre-paid transactions) or to your bank account / as Amazon Pay balance (in case of Pay on Delivery orders).\n\nRefund Timelines:\n\nThe refund time period for different modes of payments is provided below.\n\nAvailable refund method\tRefund Time-frame\nFBA orders (After the return is received by Amazon)\tSeller-Fulfilled orders (After seller notifies Amazon of receipt of return)\nPrepaid Orders\nAmazon Pay Balance*\tUp to 4 hours\nCredit Card/ Debit Card\tUp to 5 Working Days\tUp to 5 Working Days\nNet Banking Account (Credited to Bank Account)\nUPI Linked Bank Account\tUp to 5 Working Days\nPay on Delivery Orders\nNEFT to Bank Account\tUp to 5 Working Days\tUp to 5 Working Days\nAmazon Pay Balance*\tUp to 4 hours\nPaper Cheque\tUp to 10 Working Days"
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "baseline"
+    }
+  },
+  {
+    "question": "Can I cancel my Amazon Pay Later account if I have outstanding dues, and can I reactivate it after closure?",
+    "answer": "No.  \n- **Outstanding dues**: You can only request account cancellation after all outstanding dues have been cleared. If any balance remains, the cancellation request cannot be processed.  \n- **Re‑activation**: Once an Amazon Pay Later account is closed, it cannot be re‑activated through the Amazon app or mobile web.  \n\nThese points are stated in the knowledge base【chunk_0127】.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0127",
+        "source": "Data.txt",
+        "start_index": 85999,
+        "distance": 0.1433905065059662,
+        "content": "1. How can I cancel my Amazon Pay Later account?\n\nNote: Once your account is closed, you cannot reactivate it through your mobile app or mobile web.\nTo cancel your Amazon Pay Later account, you'll have to ensure that all the outstanding dues are cleared. Only if there are no outstanding dues, we will be able to process account cancellation requests. If all the dues are clear, please submit your account closure request visiting this link using your Amazon app and selecting 'Talk to us'> Under Tasks unrelated to order -> 'Amazon Pay' > 'Amazon Pay Later'. For Amazon Pay Later terms and conditions, please visit here.\n\nFor Amazon Pay Later terms and conditions, please visit here.\n\n2. Why is my Amazon Pay Later account blocked?\n\nYour Amazon Pay Later account can be blocked due to multiple reasons:"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0126",
+        "source": "Data.txt",
+        "start_index": 85368,
+        "distance": 0.18183636665344238,
+        "content": "Do you charge any cancellation/return fee for Amazon Pay Later?\nNo. There is no Amazon Pay Later specific cancellation fee in case you return or cancel the order purchased using Amazon Pay Later.\n\nHow can I revoke the consent given for use of my data for my Amazon Pay Later account?\nRevoking consent given for use of your data will result in the closure of your Amazon Pay Later account. Only if there are no outstanding dues, we will be able to process account closure requests. If all the dues are clear, please call our customer service team or reach out to our lending partner's customer service to request account closure.\n\n\n1. How can I cancel my Amazon Pay Later account?"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0125",
+        "source": "Data.txt",
+        "start_index": 84577,
+        "distance": 0.23346257209777832,
+        "content": "Important Notes:\n\nIf you've placed only one order using Amazon Pay Later and had to return it, you can pre-pay the total value of cashback plus accrued interest from Amazon Pay Later dashboard-> Make Payment-> Pay Total outstanding.\nIf you've placed more than one orders using Amazon Pay Later and returned one of them on which you got cashback, you will not be able to pre-pay only the total value of cashback plus accrued interest. If you want, you can pay the total outstanding value of all orders plus cashback plus accrued interest from Amazon Pay Later dashboard-> Make Payment-> Pay Total outstanding.\n\n\n\nCan I cancel the order placed using Amazon Pay Later?\nYes. Just like any other order on Amazon, you can cancel or request cancellation any time before the delivery of the order.\n\nDo you charge any cancellation/return fee for Amazon Pay Later?\nNo. There is no Amazon Pay Later specific cancellation fee in case you return or cancel the order purchased using Amazon Pay Later."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0128",
+        "source": "Data.txt",
+        "start_index": 86622,
+        "distance": 0.24085962772369385,
+        "content": "For Amazon Pay Later terms and conditions, please visit here.\n\n2. Why is my Amazon Pay Later account blocked?\n\nYour Amazon Pay Later account can be blocked due to multiple reasons:\n\nYour KYC has expired\nYou have overdue payments or your repayment was post 30 days past due date\nDue to internal Amazon policies\nDue to our lending partner's internal policies\nDue to breach of Amazon Pay Later Terms & Conditions\n3. What can I do to unblock the account?\n\nIf Your Account is blocked due to expiry of KYC, we will provide details of the process to complete Full KYC and extend validity. If it's blocked due to breach of Amazon's or partner's policies or Amazon Pay Later T&Cs, we will re-evaluate your profile on a periodic basis and notify you about reinstatement of your account.\n\nFor IDFC, if PAN is not linked with Aadhar, PAN is rendered in-operative and the account is blocked. We activate the account again once the PAN is linked with Aadhar."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "baseline"
+    }
+  }
+]

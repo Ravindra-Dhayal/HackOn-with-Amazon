@@ -1,0 +1,106 @@
+[
+  {
+    "question": "Explain all cashback rates and excluded transaction categories for the Amazon Pay ICICI Bank Credit Card.",
+    "answer": "**Cashback rates**\n\n- Purchases made at Amazon marketplaces other than Amazon.in (e.g., Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, Amazon.co.jp) earn **1 % cashback** in the form of Amazon Pay Gift Cards that are automatically converted to your Amazon Pay balance after each billing cycle. [chunk_0013][chunk_0166]\n\n**Excluded transaction categories**\n\nThe card does **not** earn cashback on the following types of transactions:\n\n| Category | Description |\n|----------|-------------|\n| **EMI purchases** | Transactions made on the card that are paid in EMIs. |\n| **Post‑facto EMI conversions** | Purchases that are later converted to EMIs. |\n| **Fuel spends** | Purchases of fuel (e.g., petrol, diesel). |\n| **Amazon Business transactions** | Purchases made on Amazon.in/business. |\n| **Physical and digital gold** | Purchases of physical gold or digital gold on Amazon.in. |\n\nThese exclusions are listed in the card’s terms and conditions. [chunk_0008][chunk_0161]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "start_index": 8426,
+        "distance": 0.21487191319465637,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0166",
+        "source": "Data.txt",
+        "start_index": 116064,
+        "distance": 0.21487191319465637,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0008",
+        "source": "Data.txt",
+        "start_index": 5332,
+        "distance": 0.22053006291389465,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0161",
+        "source": "Data.txt",
+        "start_index": 112970,
+        "distance": 0.22053006291389465,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "baseline"
+    },
+    "metrics": {
+      "retrieved_chunks": 4,
+      "unique_chunks": 2,
+      "duplicate_rate_percent": 50.0,
+      "execution_time_seconds": 2.73
+    }
+  },
+  {
+    "question": "Explain all cashback rates and excluded transaction categories for the Amazon Pay ICICI Bank Credit Card.",
+    "answer": "**Cash‑back / reward‑point rates**\n\n| Category | Rate |\n|----------|------|\n| Purchases on **Amazon.in** (excluding physical/digital gold, EMI transactions, Amazon Business) | **3 %** |\n| Booking of flights & hotels on **Amazon.in** | **3 %** |\n| Purchase of **Amazon Pay Gift Cards** and/or e‑books on Amazon.in | **2 %** |\n| Spends at **Amazon Pay partner merchants** (using the card via the Amazon Pay wallet) | **2 %** |\n| All other merchant spends **outside Amazon.in** (excluding EMI and fuel) | **1 %** |\n| **International** spends | **1 %** |\n| Purchases at **other Amazon marketplaces** (Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, Amazon.co.jp) | **1 %** |\n\n**Excluded transaction categories**\n\n* **EMI‑related**: transactions made through the card on EMIs or purchases converted to EMI post‑facto.  \n* **Fuel spends**.  \n* **Amazon Business** transactions made on amazon.in/business.  \n* **Purchase of physical or digital gold** on Amazon.in.  \n\nThese exclusions apply to the rates above; transactions in these categories do not earn the corresponding cashback/reward points.  \n\n*Sources: chunk_0011 (rates & exclusions) and chunk_0013 (other Amazon marketplace rate).*",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "start_index": 8426,
+        "distance": 0.21487191319465637,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0008",
+        "source": "Data.txt",
+        "start_index": 5332,
+        "distance": 0.22053006291389465,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0027",
+        "source": "Data.txt",
+        "start_index": 18315,
+        "distance": 0.26190832257270813,
+        "content": "17. In what scenarios, will I not get this card in 30 minutes?\n\nIf you are an existing ICICI Bank credit card customer, you may get card approved in 30 minutes. However, as per bank's credit underwriting policy and basis customer's bureau records it may take longer to process the application. If an application is received outside of working hours and/or on a non-working day then too processing can take longer than 30 minutes.\n\n18. Where can I use my earnings, i.e. Amazon Pay balance?\n\nAmazon Pay balance can be used to buy anything on Amazon.in and partner websites and apps, except for purchases on other Amazon marketplaces, Amazon Pay Gift Cards. For more details on the list of merchants accepting Amazon Pay, click Featured Partners link.\n\n All earnings will be automatically credited to your Amazon account in the form of Amazon Pay Balance within 2 working days of completion of your last billing statement."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0011",
+        "source": "Data.txt",
+        "start_index": 7109,
+        "distance": 0.26193881034851074,
+        "content": "International spends.\t1%\n                                                         \nCardholders who are not Amazon Prime members\nItem\tReward Points\nPurchases made on Amazon.in (excluding purchase of physical and digital gold, transactions made through the card on EMIs, purchases converted to EMI post facto, Amazon Business transactions made on amazon.in/business). \t3%\nPayments made towards booking of flights and hotels on Amazon.in\t3%\nOn Amazon -, For purchase of Amazon Pay Gift Cards and/or payments made towards purchase of e-books.\t2%\nSpends at Amazon Pay partner merchants made using this card from Amazon Pay wallet as payment method.\t2%\nAll other merchant spends outside Amazon.in (excluding EMI transactions, purchases converted to EMI post facto, fuel spends).\t1%\nInternational spends.\t1%\n \nExclusions for cashback (as reward points):"
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4,
+      "retrieval_strategy": "duplicate_aware"
+    },
+    "metrics": {
+      "retrieved_chunks": 4,
+      "unique_chunks": 4,
+      "duplicate_rate_percent": 0.0,
+      "execution_time_seconds": 2.24
+    }
+  }
+]
