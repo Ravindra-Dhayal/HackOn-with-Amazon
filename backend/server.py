@@ -4,6 +4,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
 from backend.config import get_db_connection, get_email_config
+from backend.ChatBot.chat_routes import chat_bp
 import pandas as pd
 import numpy as np
 import mysql.connector
@@ -17,6 +18,7 @@ x = datetime.datetime.now()
 
 app = Flask(__name__)
 cors = CORS(app)
+app.register_blueprint(chat_bp)
 
 __amt = None
 __transactionsdf=None
