@@ -1,0 +1,84 @@
+[
+  {
+    "strategy": "baseline",
+    "question": "What cashback percentage does an Amazon Pay ICICI credit card offer to Prime and non-Prime members?",
+    "answer": "The Amazon Pay ICICI Bank credit card gives:\n\n- **5 % cashback** on eligible purchases for Amazon Prime members.  \n- **3 % cashback** on eligible purchases for non‑Prime members.  \n\n[chunk_0029]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "distance": 0.20095717906951904,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0166",
+        "source": "Data.txt",
+        "distance": 0.20095717906951904,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0029",
+        "source": "Data.txt",
+        "distance": 0.20688199996948242,
+        "content": "19. My application for Amazon Pay ICICI Bank Credit Card has been approved. Am I eligible for any welcome offers?\n\nYes. If you apply for the Card and the application is approved, and you do not have an existing Amazon Prime membership as of such date, you will be eligible to receive a 3-month Prime membership at no additional cost, subject to applicable terms. You will be eligible to receive this benefit, if you applied for the Card and your Card has been approved after April 13, 2023, and only if you do not have a valid Amazon Prime membership. If you are an Amazon Prime member, you will receive rewards for transactions undertaken through the Card equivalent to 5% of the transaction amount paid through the Card, subject to applicable terms; else you will receive reward equivalent to 3% of the eligible amount if you are not a Prime member."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0182",
+        "source": "Data.txt",
+        "distance": 0.20688199996948242,
+        "content": "19. My application for Amazon Pay ICICI Bank Credit Card has been approved. Am I eligible for any welcome offers?\n\nYes. If you apply for the Card and the application is approved, and you do not have an existing Amazon Prime membership as of such date, you will be eligible to receive a 3-month Prime membership at no additional cost, subject to applicable terms. You will be eligible to receive this benefit, if you applied for the Card and your Card has been approved after April 13, 2023, and only if you do not have a valid Amazon Prime membership. If you are an Amazon Prime member, you will receive rewards for transactions undertaken through the Card equivalent to 5% of the transaction amount paid through the Card, subject to applicable terms; else you will receive reward equivalent to 3% of the eligible amount if you are not a Prime member."
+      }
+    ],
+    "metrics": {
+      "retrieved_chunks": 4,
+      "unique_chunks": 2,
+      "duplicate_rate_percent": 50.0,
+      "execution_time_seconds": 1.81
+    }
+  },
+  {
+    "strategy": "duplicate_aware",
+    "question": "What cashback percentage does an Amazon Pay ICICI credit card offer to Prime and non-Prime members?",
+    "answer": "The Amazon Pay ICICI Bank Credit Card gives:\n\n- **5 % cashback** on eligible purchases for Amazon Prime members.  \n- **3 % cashback** on eligible purchases for non‑Prime members.  \n\n[chunk_0029]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "distance": 0.20095717906951904,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0029",
+        "source": "Data.txt",
+        "distance": 0.20688199996948242,
+        "content": "19. My application for Amazon Pay ICICI Bank Credit Card has been approved. Am I eligible for any welcome offers?\n\nYes. If you apply for the Card and the application is approved, and you do not have an existing Amazon Prime membership as of such date, you will be eligible to receive a 3-month Prime membership at no additional cost, subject to applicable terms. You will be eligible to receive this benefit, if you applied for the Card and your Card has been approved after April 13, 2023, and only if you do not have a valid Amazon Prime membership. If you are an Amazon Prime member, you will receive rewards for transactions undertaken through the Card equivalent to 5% of the transaction amount paid through the Card, subject to applicable terms; else you will receive reward equivalent to 3% of the eligible amount if you are not a Prime member."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0008",
+        "source": "Data.txt",
+        "distance": 0.22154107689857483,
+        "content": "1. What is Amazon Pay ICICI Bank Credit Card?\n\nAmazon Pay ICICI Bank Credit card is co-branded credit card issued by ICICI Bank in association with Amazon Pay (India) Private Limited (Amazon Pay) and Visa. This is a lifetime free credit-card with no joining fees or renewal fees. The cards earnings mechanism is designed to provide earnings for every purchase (excluding transactions made through the card on EMIs, purchases converted to EMI post facto, fuel spends, Amazon Business transactions made on amazon.in/business, purchase of physical and digital gold on Amazon.in) in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with your Amazon.in account.\n\n2. What are the key benefits of Amazon Pay ICICI Bank Credit Card?\na) No joining fees or annual fees.\n\nb) No limits on earnings for this credit card.\n\nc) No expiry date for earnings.\n\nd) No minimum redemption amount and no fees on redeeming earnings."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0030",
+        "source": "Data.txt",
+        "distance": 0.23805150389671326,
+        "content": "In the event a trial plan for Amazon Prime is active for your Amazon account, you will not be eligible to receive the 3-month Amazon Prime membership under the Welcome Offer, since your account will have an existing Amazon Prime membership at the time of receiving the Welcome Offer. In such a case, you will, however, be eligible to receive all benefits applicable and available to Amazon Prime customers under the Welcome Offer.\n\n20. I used someone else's card to purchase on my Amazon.in account. Will I get any earnings for this?\n\nPlease note that earnings will only be transferred to the card owners Amazon account. If you have borrowed an Amazon Pay ICICI Bank Credit Card from another person and are using it for purchase, applicable Amazon Pay balance will not be added to your Amazon account.\n\n21. When will I receive my earnings? How can I verify the earnings amount that has been credited to my Amazon Pay balance?"
+      }
+    ],
+    "metrics": {
+      "retrieved_chunks": 4,
+      "unique_chunks": 4,
+      "duplicate_rate_percent": 0.0,
+      "execution_time_seconds": 1.55
+    }
+  }
+]

@@ -1,0 +1,324 @@
+[
+  {
+    "question": "Can I cancel an Amazon bill payment and get a refund?",
+    "answer": "No – a bill payment that has already been processed cannot be cancelled for a refund.  \nIf a payment has not been accepted by the biller within the maximum 3‑business‑day window, Amazon will automatically cancel the transaction and issue a refund to your account.  \n\n[chunk_0003] [chunk_0005]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0003",
+        "source": "Data.txt",
+        "start_index": 1742,
+        "distance": 0.3004211187362671,
+        "content": "What are the offers running currently?\nAll offers are listed on the Bill Payment & Recharge page.\n\nHow much time will it take for a payment to be accepted by the biller?\nSome billers take a maximum of 3 business days to accept the payment after the transaction is completed on Amazon.in\nYou may pay your bills at least 3 business days before the payment due date to avoid inconvenience\nCan a bill payment be cancelled for a refund?\nNo, bill payments once made cannot be cancelled for a refund.\n\nHow do I make a bill payment?\nYou can make bill payments using your Amazon Pay balance, Net banking, Credit/Debit card and UPI. On the Amazon Pay page, select the specific utility for which you want to pay and follow on-screen instructions.\n\nThe receipt for your bill payment transaction can be downloaded from Your Orders\nNote: The following are related to electricity, piped gas, water, municipal tax, landline, broadband, cable TV and mobile postpaid payment."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0005",
+        "source": "Data.txt",
+        "start_index": 3048,
+        "distance": 0.3291643261909485,
+        "content": "Incorrect authenticator details like account no, customer ID and so on.\nLate payment fee not added to the outstanding bill amount.\nTechnical issues at the biller's end\nThe payment is successful, however my biller states that the bill is outstanding.\nSome billers take up to 3 business days from the date of transaction on Amazon.in to confirm payment receipt.\nIf the payment has still not been accepted after 3 business days, the transaction will be cancelled and a refund will be processed to your account.\nRefunds to Amazon Pay balance will be instant, while refunds for payments made using other payment methods may take up to 2-4 business days, depending upon your bank's policy.\nWhy do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0007",
+        "source": "Data.txt",
+        "start_index": 4439,
+        "distance": 0.36723750829696655,
+        "content": "BBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number.\nIf you are raising a complaint for a transaction done outside Amazon, you will be able to raise a complaint for a BBPS reference number only if the mobile number associated with the transaction matches the mobile number registered with Amazon.\nPlease note that Amazon does not look into these complaints and will not be sending any notification when the complaint gets resolved.\nIs there any purchase limit for the bill payment?\nYes. Only bill payments of up to the value of ₹ 50,000 are permitted on Amazon. If multiple bill payment orders are placed through the same Amazon account or multiple Amazon accounts amounting to unfair usage of the bill payment system, we reserve the right at our sole discretion to cancel any bill payment order without prior notice."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0125",
+        "source": "Data.txt",
+        "start_index": 84577,
+        "distance": 0.370855450630188,
+        "content": "Important Notes:\n\nIf you've placed only one order using Amazon Pay Later and had to return it, you can pre-pay the total value of cashback plus accrued interest from Amazon Pay Later dashboard-> Make Payment-> Pay Total outstanding.\nIf you've placed more than one orders using Amazon Pay Later and returned one of them on which you got cashback, you will not be able to pre-pay only the total value of cashback plus accrued interest. If you want, you can pay the total outstanding value of all orders plus cashback plus accrued interest from Amazon Pay Later dashboard-> Make Payment-> Pay Total outstanding.\n\n\n\nCan I cancel the order placed using Amazon Pay Later?\nYes. Just like any other order on Amazon, you can cancel or request cancellation any time before the delivery of the order.\n\nDo you charge any cancellation/return fee for Amazon Pay Later?\nNo. There is no Amazon Pay Later specific cancellation fee in case you return or cancel the order purchased using Amazon Pay Later."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 2.4
+  },
+  {
+    "question": "What are all the eligibility requirements for Amazon Pay Later?",
+    "answer": "**Eligibility requirements for Amazon Pay Later**\n\n| Requirement | Details |\n|-------------|---------|\n| **Amazon.in account** | Must be registered on Amazon.in. |\n| **Verified mobile number** | Phone number linked to the Amazon account must be verified. |\n| **Valid PAN card** | Permanent Account Number (PAN) card is required. |\n| **Bank account** | Must be with one of the banks selected by Amazon for the partnership. |\n| **Address proof** | One of the following documents: Driving licence, Voter ID card, Aadhaar, Utility bill (not older than 60 days), or Passport. |\n| **Age** | Minimum 21 years old. |\n| **Credit‑bureau information** | Eligibility is assessed using the information Amazon already has and the applicant’s credit‑bureau history. The lender (axio or IDFC FIRST Bank) will decide the credit limit based on these factors. |\n\nThese criteria are taken from the knowledge base chunks [chunk_0002] and [chunk_0001].",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0002",
+        "source": "Data.txt",
+        "start_index": 774,
+        "distance": 0.17967140674591064,
+        "content": "What are the key benefits of Amazon Pay Later?\nGet instant decision on your credit limit by the lender\nCredit card details not required\nNo processing or cancellation fee\nNo pre-closure charges\nSeamless checkout on Amazon.in using Amazon Pay Later payment option\nSimplified tracking of expenses and repayments on the EMI specific dashboard\nWhat are the eligibility criteria to avail Amazon Pay Later?\nYou need to have an Amazon.in account with a verified mobile number, a valid permanent account number (PAN) card, bank account with one of the selected banks, and one of the officially valid document as address proof - Driving license, Voter ID card, Aadhaar, Utility Bills (not older than 60 days), Passport. You must be 21 years of age or above Further, eligibility is decided basis information already available with Amazon and your credit bureau history. Based on these and a host of other factors, lending partner will decide the Amazon Pay Later limit for you."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0001",
+        "source": "Data.txt",
+        "start_index": 0,
+        "distance": 0.22633802890777588,
+        "content": "What is Amazon Pay Later?\nAmazon Pay Later is the hassle-free way to get instant credit, via a completely digital process, for purchases using EMI on Amazon.in. You have to complete the one-time setup process, which should not take more than 2 minutes and does not require you to provide credit card details.\n\nOnce the setup is complete, you can avail Amazon Pay Later payment option during checkout on Amazon.in, and pay later next month or over EMIs ranging from 3 to 12 months. You can easily track your purchases, repayments, and limits history from a simplified dashboard for this payment mode. Amazon Pay Later is offered to you by Amazon Finance India Private Limited (\"Amazon\") in partnership with one of its third-party lending partners - axio or IDFC FIRST Bank."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0127",
+        "source": "Data.txt",
+        "start_index": 85999,
+        "distance": 0.2460710108280182,
+        "content": "1. How can I cancel my Amazon Pay Later account?\n\nNote: Once your account is closed, you cannot reactivate it through your mobile app or mobile web.\nTo cancel your Amazon Pay Later account, you'll have to ensure that all the outstanding dues are cleared. Only if there are no outstanding dues, we will be able to process account cancellation requests. If all the dues are clear, please submit your account closure request visiting this link using your Amazon app and selecting 'Talk to us'> Under Tasks unrelated to order -> 'Amazon Pay' > 'Amazon Pay Later'. For Amazon Pay Later terms and conditions, please visit here.\n\nFor Amazon Pay Later terms and conditions, please visit here.\n\n2. Why is my Amazon Pay Later account blocked?\n\nYour Amazon Pay Later account can be blocked due to multiple reasons:"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0089",
+        "source": "Data.txt",
+        "start_index": 60152,
+        "distance": 0.2667209804058075,
+        "content": "How can I register for Amazon Pay Later?\nTo know about Amazon Pay Later, registration with Amazon Pay Later and its usage and benefits and issues, go to Amazon Pay Later registration dashboard or visit this page.\n\nWhy has my EMI not been processed?\nBanks process EMIs within 2-4 days. It will initially deduct the whole money from your credit/debit card and convert the amount (expect down payment) into EMI within 2-4 days.\n\nFor revised payments, confirm EMI option and tenure selected. Find details under Your Orders>View Order Details>Payment Information.\n\nHow can I close my EMI earlier?\nFor EMI purchases using credit/debit card purchases: Contact your bank to close your EMI early, subject to foreclosure fees as per their policy.\n\nFor Amazon Pay Later: You can pay the complete outstanding balance with your debit card, UPI, or netbanking on the Amazon Pay Later dashboard."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.3
+  },
+  {
+    "question": "When will I receive my refund if my biller has not accepted the payment after three business days?",
+    "answer": "If a biller does not accept the payment within three business days, the transaction is cancelled and a refund is issued.  \n- **Amazon Pay balance**: the refund is credited instantly.  \n- **Other payment methods** (credit/debit card, net banking, UPI, etc.): the refund may take up to 2–4 business days, depending on your bank’s processing time.  \n\n[chunk_0005]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0005",
+        "source": "Data.txt",
+        "start_index": 3048,
+        "distance": 0.31720733642578125,
+        "content": "Incorrect authenticator details like account no, customer ID and so on.\nLate payment fee not added to the outstanding bill amount.\nTechnical issues at the biller's end\nThe payment is successful, however my biller states that the bill is outstanding.\nSome billers take up to 3 business days from the date of transaction on Amazon.in to confirm payment receipt.\nIf the payment has still not been accepted after 3 business days, the transaction will be cancelled and a refund will be processed to your account.\nRefunds to Amazon Pay balance will be instant, while refunds for payments made using other payment methods may take up to 2-4 business days, depending upon your bank's policy.\nWhy do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0143",
+        "source": "Data.txt",
+        "start_index": 98603,
+        "distance": 0.3819229006767273,
+        "content": "Once we receive your return or the seller notifies us of receipt of return, as the case may be, a refund is issued to the original payment method (in case of pre-paid transactions) or to your bank account / as Amazon Pay balance (in case of Pay on Delivery orders).\n\nRefund Timelines:\n\nThe refund time period for different modes of payments is provided below.\n\nAvailable refund method\tRefund Time-frame\nFBA orders (After the return is received by Amazon)\tSeller-Fulfilled orders (After seller notifies Amazon of receipt of return)\nPrepaid Orders\nAmazon Pay Balance*\tUp to 4 hours\nCredit Card/ Debit Card\tUp to 5 Working Days\tUp to 5 Working Days\nNet Banking Account (Credited to Bank Account)\nUPI Linked Bank Account\tUp to 5 Working Days\nPay on Delivery Orders\nNEFT to Bank Account\tUp to 5 Working Days\tUp to 5 Working Days\nAmazon Pay Balance*\tUp to 4 hours\nPaper Cheque\tUp to 10 Working Days"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0149",
+        "source": "Data.txt",
+        "start_index": 103666,
+        "distance": 0.3837065100669861,
+        "content": "Note: The seller will not refund the shipping cost incurred in case of remorse returns.\n\nOnce we receive your return or the seller notifies us of receipt of return, as the case may be, a refund is issued to the original payment method (in case of pre-paid transactions) or to your bank account / as Amazon Pay balance (in case of Pay on Delivery orders).\n\nRefund Timelines:\n\nThe refund time period for different modes of payments is provided below.\n\nAvailable refund method\tRefund Time-frame\nFBA orders (After the return is received by Amazon)\tSeller-Fulfilled orders (After seller notifies Amazon of receipt of return)\nPrepaid Orders\nAmazon Pay Balance*\tUp to 4 hours\nCredit Card/ Debit Card\tUp to 5 Working Days\tUp to 5 Working Days\nNet Banking Account (Credited to Bank Account)\nUPI Linked Bank Account\tUp to 5 Working Days\nPay on Delivery Orders\nNEFT to Bank Account\tUp to 5 Working Days\tUp to 5 Working Days\nAmazon Pay Balance*\tUp to 4 hours\nPaper Cheque\tUp to 10 Working Days"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0003",
+        "source": "Data.txt",
+        "start_index": 1742,
+        "distance": 0.3840867578983307,
+        "content": "What are the offers running currently?\nAll offers are listed on the Bill Payment & Recharge page.\n\nHow much time will it take for a payment to be accepted by the biller?\nSome billers take a maximum of 3 business days to accept the payment after the transaction is completed on Amazon.in\nYou may pay your bills at least 3 business days before the payment due date to avoid inconvenience\nCan a bill payment be cancelled for a refund?\nNo, bill payments once made cannot be cancelled for a refund.\n\nHow do I make a bill payment?\nYou can make bill payments using your Amazon Pay balance, Net banking, Credit/Debit card and UPI. On the Amazon Pay page, select the specific utility for which you want to pay and follow on-screen instructions.\n\nThe receipt for your bill payment transaction can be downloaded from Your Orders\nNote: The following are related to electricity, piped gas, water, municipal tax, landline, broadband, cable TV and mobile postpaid payment."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.18
+  },
+  {
+    "question": "What payment method is allowed for a bill payment of Rs 20000 and for the sixth transaction in the same bill category?",
+    "answer": "For both scenarios the only supported payment method is **Amazon Pay UPI**.\n\n- A bill payment of ₹20,000 (which is above ₹15,000 and up to ₹50,000) is limited to Amazon Pay UPI【chunk_0004】.  \n- The 6th or higher transaction in a calendar month for the same bill‑payment category is also restricted to Amazon Pay UPI【chunk_0004】.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0004",
+        "source": "Data.txt",
+        "start_index": 2701,
+        "distance": 0.2669970691204071,
+        "content": "Transaction Amount: For order amounts beyond ₹15,000 and up to ₹50,000, only Amazon Pay UPI is supported.\nNumber of Orders: From your 6th or higher transaction in a calendar month on the respective bill payment category, only Amazon Pay UPI is supported.\nWhy am I unable to pay bills?\nSome of the common reasons for failed bill payments include:"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0007",
+        "source": "Data.txt",
+        "start_index": 4439,
+        "distance": 0.37365955114364624,
+        "content": "BBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number.\nIf you are raising a complaint for a transaction done outside Amazon, you will be able to raise a complaint for a BBPS reference number only if the mobile number associated with the transaction matches the mobile number registered with Amazon.\nPlease note that Amazon does not look into these complaints and will not be sending any notification when the complaint gets resolved.\nIs there any purchase limit for the bill payment?\nYes. Only bill payments of up to the value of ₹ 50,000 are permitted on Amazon. If multiple bill payment orders are placed through the same Amazon account or multiple Amazon accounts amounting to unfair usage of the bill payment system, we reserve the right at our sole discretion to cancel any bill payment order without prior notice."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0081",
+        "source": "Data.txt",
+        "start_index": 55265,
+        "distance": 0.40979358553886414,
+        "content": "Starting September 19, 2023, we will not be accepting Rs. 2,000 currency notes for Cash on Delivery (COD) orders or Cashloads. This is in accordance with the directions issued by the Reserve Bank of India on May 19, 2023.\n\nIn light of enhanced safety measures due to the spread of COVID-19, we have stopped accepting payments by swiping credit/debit cards via mPOS card machine."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0003",
+        "source": "Data.txt",
+        "start_index": 1742,
+        "distance": 0.41398653388023376,
+        "content": "What are the offers running currently?\nAll offers are listed on the Bill Payment & Recharge page.\n\nHow much time will it take for a payment to be accepted by the biller?\nSome billers take a maximum of 3 business days to accept the payment after the transaction is completed on Amazon.in\nYou may pay your bills at least 3 business days before the payment due date to avoid inconvenience\nCan a bill payment be cancelled for a refund?\nNo, bill payments once made cannot be cancelled for a refund.\n\nHow do I make a bill payment?\nYou can make bill payments using your Amazon Pay balance, Net banking, Credit/Debit card and UPI. On the Amazon Pay page, select the specific utility for which you want to pay and follow on-screen instructions.\n\nThe receipt for your bill payment transaction can be downloaded from Your Orders\nNote: The following are related to electricity, piped gas, water, municipal tax, landline, broadband, cable TV and mobile postpaid payment."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.27
+  },
+  {
+    "question": "How do I raise a BBPS complaint, what information is required, and how long does resolution take?",
+    "answer": "**How to raise a BBPS complaint**\n\n1. **Locate the BBPS reference number** – it is shown on the *Order details* page under *Your Orders*【chunk_0006】【chunk_0007】.  \n2. **Go to the complaint portal** – use the link provided in the Amazon app/website (the exact URL is not in the knowledge base, but it is the “complaint” link for BBPS).  \n3. **Enter the required details**  \n   * BBPS reference number  \n   * Select an *issue code* that best describes the problem  \n   * Provide a brief description of the issue【chunk_0006】  \n   * If the transaction was made outside Amazon, the mobile number used must match the one registered with Amazon【chunk_0007】.  \n\n4. **Submit** – you can raise only one complaint per BBPS reference number【chunk_0006】【chunk_0007】.  \n\n**Resolution time**\n\n- Complaints are handled by NPCI‑appointed operating units.  \n- The service level agreement (SLA) for resolution is **4–7 working days**【chunk_0006】.  \n\n*Note:* Amazon does not investigate these complaints and will not send a notification when the complaint is resolved【chunk_0007】.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0006",
+        "source": "Data.txt",
+        "start_index": 3732,
+        "distance": 0.320517361164093,
+        "content": "Why do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen\nBBPS is a National Payment Corporation of India (NPCI) initiative. It enables interoperable bill payment services to customers and provides instant payment confirmation\nNPCI, as the central unit, also undertakes clearing and settlement activities related to transactions routed through BBPS\nCan I raise a complaint about the biller?\nPlease enter your BBPS reference number, select the issue code, describe the issue and submit a complaint at this link. Complaints are resolved by NPCI appointed operating units and the SLA ranges from 4-7 working days.\nBBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0007",
+        "source": "Data.txt",
+        "start_index": 4439,
+        "distance": 0.3832748532295227,
+        "content": "BBPS number can be found on order details page on Your Orders. You can raise only one complaint for one BBPS reference number.\nIf you are raising a complaint for a transaction done outside Amazon, you will be able to raise a complaint for a BBPS reference number only if the mobile number associated with the transaction matches the mobile number registered with Amazon.\nPlease note that Amazon does not look into these complaints and will not be sending any notification when the complaint gets resolved.\nIs there any purchase limit for the bill payment?\nYes. Only bill payments of up to the value of ₹ 50,000 are permitted on Amazon. If multiple bill payment orders are placed through the same Amazon account or multiple Amazon accounts amounting to unfair usage of the bill payment system, we reserve the right at our sole discretion to cancel any bill payment order without prior notice."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0005",
+        "source": "Data.txt",
+        "start_index": 3048,
+        "distance": 0.4397119879722595,
+        "content": "Incorrect authenticator details like account no, customer ID and so on.\nLate payment fee not added to the outstanding bill amount.\nTechnical issues at the biller's end\nThe payment is successful, however my biller states that the bill is outstanding.\nSome billers take up to 3 business days from the date of transaction on Amazon.in to confirm payment receipt.\nIf the payment has still not been accepted after 3 business days, the transaction will be cancelled and a refund will be processed to your account.\nRefunds to Amazon Pay balance will be instant, while refunds for payments made using other payment methods may take up to 2-4 business days, depending upon your bank's policy.\nWhy do I get a BBPS logo on my bill payment page?\nSince the biller is part of the Bharat Bill Pay System (BBPS) system, a BBPS logo appears on the screen"
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0140",
+        "source": "Data.txt",
+        "start_index": 96219,
+        "distance": 0.45448577404022217,
+        "content": "The Reserve Bank - Integrated Ombudsman Scheme, 2021\nIn case you have not received a reply within 30 days of filing your complaint with us or if you are not satisfied with the reply, please feel free to reach out to the Ombudsman as per The Reserve Bank - Integrated Ombudsman Scheme, 2021 issued by the Reserve bank of India. A copy of the scheme as posted on the RBI website can be found here, which also specifies the grounds on which such complaint can be filed. The salient features of the scheme also are available here. The complaints under the Scheme made online shall be registered on the portal (https://cms.rbi.org.in), or through electronic or physical mode to the Centralized Receipt and Processing Centre notified by RBI."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.31
+  },
+  {
+    "question": "What cashback percentage does an Amazon Pay ICICI credit card offer to Prime and non-Prime members?",
+    "answer": "The Amazon Pay ICICI Bank credit card gives:\n\n- **5 % cashback** on eligible purchases for Amazon Prime members.  \n- **3 % cashback** on eligible purchases for non‑Prime members.  \n\n[chunk_0029]",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0013",
+        "source": "Data.txt",
+        "start_index": 8426,
+        "distance": 0.20095717906951904,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0166",
+        "source": "Data.txt",
+        "start_index": 116064,
+        "distance": 0.20095717906951904,
+        "content": "e) Purchases made at other Amazon marketplaces (including Amazon.com, Amazon.ca, Amazon.co.uk, Amazon.de, Amazon.fr, or Amazon.co.jp) will be eligible for 1% cashback.\n\nThere will be an automatic conversion of earnings and issuance into Amazon Pay balance on completion of every billing cycle of this credit card within 2 working days. Applicable earning will be provided to you in the form of Amazon Pay Gift Cards redeemable into Amazon Pay balance associated with the Amazon.in account used to apply for the card. You can see earnings for the past billing cycles in your credit card statement issued by ICICI. For more details on how to see your earnings, please visit ICICI FAQs.\n\n3. How can I apply for Amazon Pay ICICI Bank Credit Card?"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0029",
+        "source": "Data.txt",
+        "start_index": 19236,
+        "distance": 0.20688199996948242,
+        "content": "19. My application for Amazon Pay ICICI Bank Credit Card has been approved. Am I eligible for any welcome offers?\n\nYes. If you apply for the Card and the application is approved, and you do not have an existing Amazon Prime membership as of such date, you will be eligible to receive a 3-month Prime membership at no additional cost, subject to applicable terms. You will be eligible to receive this benefit, if you applied for the Card and your Card has been approved after April 13, 2023, and only if you do not have a valid Amazon Prime membership. If you are an Amazon Prime member, you will receive rewards for transactions undertaken through the Card equivalent to 5% of the transaction amount paid through the Card, subject to applicable terms; else you will receive reward equivalent to 3% of the eligible amount if you are not a Prime member."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0182",
+        "source": "Data.txt",
+        "start_index": 126874,
+        "distance": 0.20688199996948242,
+        "content": "19. My application for Amazon Pay ICICI Bank Credit Card has been approved. Am I eligible for any welcome offers?\n\nYes. If you apply for the Card and the application is approved, and you do not have an existing Amazon Prime membership as of such date, you will be eligible to receive a 3-month Prime membership at no additional cost, subject to applicable terms. You will be eligible to receive this benefit, if you applied for the Card and your Card has been approved after April 13, 2023, and only if you do not have a valid Amazon Prime membership. If you are an Amazon Prime member, you will receive rewards for transactions undertaken through the Card equivalent to 5% of the transaction amount paid through the Card, subject to applicable terms; else you will receive reward equivalent to 3% of the eligible amount if you are not a Prime member."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.0
+  },
+  {
+    "question": "What is the current interest rate for a home loan from Amazon Pay?",
+    "answer": "I’m sorry, but the knowledge base does not contain any information about the current interest rate for a home loan from Amazon Pay.",
+    "sources": [
+      {
+        "rank": 1,
+        "chunk_id": "chunk_0002",
+        "source": "Data.txt",
+        "start_index": 774,
+        "distance": 0.37010473012924194,
+        "content": "What are the key benefits of Amazon Pay Later?\nGet instant decision on your credit limit by the lender\nCredit card details not required\nNo processing or cancellation fee\nNo pre-closure charges\nSeamless checkout on Amazon.in using Amazon Pay Later payment option\nSimplified tracking of expenses and repayments on the EMI specific dashboard\nWhat are the eligibility criteria to avail Amazon Pay Later?\nYou need to have an Amazon.in account with a verified mobile number, a valid permanent account number (PAN) card, bank account with one of the selected banks, and one of the officially valid document as address proof - Driving license, Voter ID card, Aadhaar, Utility Bills (not older than 60 days), Passport. You must be 21 years of age or above Further, eligibility is decided basis information already available with Amazon and your credit bureau history. Based on these and a host of other factors, lending partner will decide the Amazon Pay Later limit for you."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "chunk_0001",
+        "source": "Data.txt",
+        "start_index": 0,
+        "distance": 0.37900668382644653,
+        "content": "What is Amazon Pay Later?\nAmazon Pay Later is the hassle-free way to get instant credit, via a completely digital process, for purchases using EMI on Amazon.in. You have to complete the one-time setup process, which should not take more than 2 minutes and does not require you to provide credit card details.\n\nOnce the setup is complete, you can avail Amazon Pay Later payment option during checkout on Amazon.in, and pay later next month or over EMIs ranging from 3 to 12 months. You can easily track your purchases, repayments, and limits history from a simplified dashboard for this payment mode. Amazon Pay Later is offered to you by Amazon Finance India Private Limited (\"Amazon\") in partnership with one of its third-party lending partners - axio or IDFC FIRST Bank."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "chunk_0158",
+        "source": "Data.txt",
+        "start_index": 110991,
+        "distance": 0.3945683240890503,
+        "content": "When can I use Amazon Pay cashback?\nAmazon Pay balance cashback can be utilized when it is credited.\n\nIs there any limit to the number of cashbacks I can get?\nAmazon Pay cashback has no limit. Cashback in Amazon Pay balance is only available on certain purchases and subject to each offer's conditions.\n\nFor each purchase of eligible products, a separate credit in Amazon Pay balance will be made.\n\nCan I redeem the cashback in Amazon Pay balance for cash?\nAmazon Pay balance cannot be redeemed or exchanged for cash.\n\nIs the cashback credited as Amazon Pay balance the same as any bank cashbacks that are run on the website?\nAmazon Pay balance cashback is different, and in addition to, the bank cashbacks offered during festive seasons.\n\nYou are eligible for both, if you buy a product that offers Amazon Pay balance cashback and is eligible for bank cashback as well, subject to their terms and conditions."
+      },
+      {
+        "rank": 4,
+        "chunk_id": "chunk_0089",
+        "source": "Data.txt",
+        "start_index": 60152,
+        "distance": 0.3979719579219818,
+        "content": "How can I register for Amazon Pay Later?\nTo know about Amazon Pay Later, registration with Amazon Pay Later and its usage and benefits and issues, go to Amazon Pay Later registration dashboard or visit this page.\n\nWhy has my EMI not been processed?\nBanks process EMIs within 2-4 days. It will initially deduct the whole money from your credit/debit card and convert the amount (expect down payment) into EMI within 2-4 days.\n\nFor revised payments, confirm EMI option and tenure selected. Find details under Your Orders>View Order Details>Payment Information.\n\nHow can I close my EMI earlier?\nFor EMI purchases using credit/debit card purchases: Contact your bank to close your EMI early, subject to foreclosure fees as per their policy.\n\nFor Amazon Pay Later: You can pay the complete outstanding balance with your debit card, UPI, or netbanking on the Amazon Pay Later dashboard."
+      }
+    ],
+    "configuration": {
+      "embedding_model": "models/gemini-embedding-001",
+      "llm_model": "openai/gpt-oss-20b",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "top_k": 4
+    },
+    "execution_time_seconds": 1.12
+  }
+]

@@ -40,3 +40,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Generated RAG vector indexes
+backend/ChatBot/vector_index/
