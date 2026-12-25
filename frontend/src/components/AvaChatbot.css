@@ -1,0 +1,397 @@
+﻿.ava-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+  color: #131921;
+}
+.ava-widget * {
+  box-sizing: border-box;
+}
+.ava-launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 30px;
+  background: #ff9900;
+  color: #131921;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+.ava-launcher span,
+.ava-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #131921;
+  color: #ff9900;
+  font-weight: 700;
+}
+.ava-panel {
+  display: flex;
+  flex-direction: column;
+  width: 410px;
+  max-width: calc(100vw - 32px);
+  height: 600px;
+  max-height: calc(100dvh - 48px);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22);
+}
+.ava-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #131921;
+  color: #fff;
+}
+.ava-header .ava-avatar {
+  background: #ff9900;
+  color: #131921;
+}
+.ava-heading {
+  flex: 1;
+}
+.ava-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+.ava-heading p {
+  font-size: 12px;
+  color: #d1d5db;
+}
+.ava-header-button,
+.ava-close {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.ava-header-button {
+  font-size: 12px;
+  padding: 6px;
+}
+.ava-close {
+  font-size: 28px;
+  line-height: 1;
+  padding: 4px;
+}
+.ava-messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+  background: #fafafa;
+}
+.ava-message {
+  max-width: 92%;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ava-assistant {
+  align-self: flex-start;
+  background: #edf0f2;
+  border-bottom-left-radius: 3px;
+}
+.ava-user {
+  align-self: flex-end;
+  background: #ffb84d;
+  border-bottom-right-radius: 3px;
+}
+.ava-message-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #374151;
+}
+.ava-message-content {
+  white-space: pre-wrap;
+}
+.ava-sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #d1d5db;
+  font-size: 12px;
+}
+.ava-sources summary {
+  cursor: pointer;
+  color: #0066c0;
+  font-weight: 600;
+}
+.ava-source {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.ava-source span {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+}
+.ava-source p {
+  margin-top: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+.ava-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ava-suggestions p {
+  font-size: 12px;
+  color: #64748b;
+}
+.ava-suggestions button {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ava-suggestions button:hover {
+  border-color: #ff9900;
+  background: #fff8ed;
+}
+.ava-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+.ava-spinner {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid #ddd;
+  border-top-color: #ff9900;
+  border-radius: 50%;
+  animation: ava-spin 0.8s linear infinite;
+}
+@keyframes ava-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ava-error {
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 13px;
+}
+.ava-error button {
+  margin-top: 8px;
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ava-form {
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+.ava-input-row {
+  display: flex;
+  gap: 8px;
+}
+.ava-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.ava-input-row input:focus {
+  border-color: #ff9900;
+}
+.ava-input-row button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff9900;
+  color: #131921;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ava-widget button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ava-widget button:focus-visible,
+.ava-widget summary:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 3px;
+}
+.ava-disclaimer {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.5;
+}
+@media (max-width: 480px) {
+  .ava-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+  .ava-panel {
+    width: calc(100vw - 24px);
+    max-width: none;
+    height: 600px;
+    max-height: calc(100dvh - 24px);
+  }
+  .ava-input-row input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ava-spinner {
+    animation: none;
+  }
+}
+/* Markdown response formatting */
+.ava-assistant .ava-message-content {
+  white-space: normal;
+}
+.ava-message-content p {
+  margin-bottom: 10px;
+}
+.ava-message-content p:last-child {
+  margin-bottom: 0;
+}
+.ava-message-content strong {
+  font-weight: 700;
+}
+.ava-message-content ul,
+.ava-message-content ol {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+.ava-message-content ul {
+  list-style-type: disc;
+}
+.ava-message-content ol {
+  list-style-type: decimal;
+}
+.ava-message-content li {
+  margin-bottom: 8px;
+}
+.ava-message-content h1,
+.ava-message-content h2,
+.ava-message-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+.ava-message-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.ava-message-content th,
+.ava-message-content td {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  text-align: left;
+}
+.ava-message-content th {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+.ava-message-content pre {
+  overflow-x: auto;
+  padding: 10px;
+  border-radius: 6px;
+  background: #e2e8f0;
+}
+.ava-message-content code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+/* Interactive RAG citations */
+.ava-citation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 5px;
+  margin: 0 2px;
+  border: 1px solid #bfdbfe;
+  border-radius: 5px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.ava-citation:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+.ava-source-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ava-source .ava-source-cited {
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ava-source .ava-source-uncited {
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 10px;
+}
+.ava-source-selected {
+  border: 2px solid #ff9900;
+  background: #fffaf0;
+}
+.ava-source:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 2px;
+}

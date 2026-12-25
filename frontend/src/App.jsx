@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar.jsx";
+import AvaChatbot from "./components/AvaChatbot.jsx";
 import "./App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Shop } from "./pages/shop/shop";
@@ -21,6 +22,7 @@ function App() {
             <Route path = "/dashboard" element = {<Dashboard />} />
             <Route path = "/Budget" element = {<Budget />} />
           </Routes>
+          <AvaChatbot />
         </Router>
       </ShopContextProvider>
     </>

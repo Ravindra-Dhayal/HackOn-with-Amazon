@@ -33,6 +33,7 @@ def chat():
             "question": result["question"],
             "answer": result["answer"],
             "sources": result["sources"],
+            "citations": result.get("citations", {}),
             "configuration": result["configuration"]
         }), 200
     except Exception:
