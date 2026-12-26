@@ -5,6 +5,17 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
 from backend.config import get_db_connection, get_email_config
 from backend.ChatBot.chat_routes import chat_bp
+from backend.services.cart_service import validate_cart
+from backend.services.payment_recommendation import (
+    get_payment_recommendation,
+    PAYMENT_METHODS,
+)
+from backend.services.checkout_service import (
+    validate_checkout_id,
+    execute_checkout,
+    CheckoutConflictError,
+    CheckoutBusyError,
+)
 import pandas as pd
 import numpy as np
 import mysql.connector
@@ -20,7 +31,6 @@ app = Flask(__name__)
 cors = CORS(app)
 app.register_blueprint(chat_bp)
 
-__amt = None
 __transactionsdf=None
 __offersdf=None
 __pmdf=None
@@ -325,29 +335,50 @@ def check_budget_limit(user_id):
     if notifications:
         send_email_notifications(notifications)
 # Route to accept the total amount in the cart
-@app.route('/api/data', methods=["POST","GET"])
-def get_data():
-    if( request.method == 'POST'):
-        data = request.get_json()
-        price = request.json['totalPrice']
-        global __amt
-        __amt = price
-        return jsonify({'message' : 'data recieved'})
-    else:
-        return jsonify({'message' : 'data not recieved'})
 
-#Route to send Payment Method Recommendation
-@app.route('/predict', methods=['POST','GET'])
+@app.route("/predict", methods=["POST"])
 def predict_payment_method():
-    today = datetime.date.today()
-    transaction = {
-        'user_id': 4,
-        'transaction_amount': __amt,
-        'date': today.strftime("%Y-%m-%d"),
-        'success/failure': 'success'
-    }
-    recommended_method = prediction_fun(transaction)
-    return jsonify({'recommended_payment_method': recommended_method})
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Invalid request body"
+        }), 400
+
+    try:
+        cart = validate_cart(
+            data.get("cartItems"),
+            PRODUCTS
+        )
+
+    except ValueError as error:
+        return jsonify({
+            "error": str(error)
+        }), 400
+
+    try:
+        result = get_payment_recommendation()
+
+        result["transaction_amount"] = cart["total_amount"]
+        result["total_quantity"] = cart["total_quantity"]
+        result["currency"] = "USD"
+
+        return jsonify(result), 200
+
+    except Exception:
+        app.logger.exception(
+            "Payment recommendation failed"
+        )
+
+        return jsonify({
+            "error": (
+                "Unable to generate a payment recommendation. "
+                "Please try again."
+            )
+        }), 500
+
+
+
 
 # Route to fetch budget limit
 @app.route('/getBudgetLimit', methods=['POST'])
@@ -503,167 +534,91 @@ def reset_budget():
             mydb.close()
 
 
-@app.route('/checkout', methods=['POST'])
+
+
+@app.route("/checkout", methods=["POST"])
 def checkout():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
 
-    items = data.get('cartItems')
-    payment_method = data.get('paymentMethod')
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Invalid request body"
+        }), 400
 
-    allowed_payment_methods = {
-        'UPI',
-        'EMI',
-        'Debit Card',
-        'Credit Card',
-        'Net Banking',
-        'COD'
-    }
+    payment_method = data.get("paymentMethod")
 
-    if not isinstance(items, dict):
-        return jsonify({'error': 'Invalid cart data'}), 400
-
-    if not isinstance(payment_method, str) or payment_method not in allowed_payment_methods:
-        return jsonify({'error': 'Invalid payment method'}), 400
-
-    valid_product_ids = {str(product['id']) for product in PRODUCTS}
-
-    if not set(items.keys()).issubset(valid_product_ids):
-        return jsonify({'error': 'Cart contains unknown products'}), 400
-
-    validated_items = []
-    total_amount = 0
-
-    for product in PRODUCTS:
-        product_id = str(product['id'])
-        quantity = items.get(product_id, 0)
-
-        if isinstance(quantity, bool) or not isinstance(quantity, int):
-            return jsonify({'error': 'Invalid product quantity'}), 400
-
-        if quantity < 0:
-            return jsonify({'error': 'Product quantity cannot be negative'}), 400
-
-        if quantity > 0:
-            line_total = product['price'] * quantity
-            total_amount += line_total
-
-            validated_items.append({
-                'product': product,
-                'quantity': quantity,
-                'amount': line_total
-            })
-
-    if not validated_items:
-        return jsonify({'error': 'Cart is empty'}), 400
-
-    mydb = None
-    mycursor = None
-    lock_acquired = False
+    if (
+        not isinstance(payment_method, str)
+        or payment_method not in PAYMENT_METHODS
+    ):
+        return jsonify({
+            "error": "Invalid payment method"
+        }), 400
 
     try:
-        mydb = get_db_connection()
-        mycursor = mydb.cursor()
-
-        # Prevent concurrent requests from generating duplicate order IDs.
-        mycursor.execute(
-            "SELECT GET_LOCK('hackonamazon_order_id_lock', 10)"
+        checkout_id = validate_checkout_id(
+            data.get("checkoutId")
         )
 
-        lock_result = mycursor.fetchone()
-
-        if not lock_result or lock_result[0] != 1:
-            return jsonify({'error': 'Checkout is busy. Please try again.'}), 503
-
-        lock_acquired = True
-
-        mycursor.execute("SELECT MAX(`Order ID`) FROM orders")
-        last_order_id = mycursor.fetchone()[0] or 0
-
-        current_date = datetime.datetime.now()
-
-        for item in validated_items:
-            last_order_id += 1
-
-            product = item['product']
-
-            mycursor.execute(
-                """
-                INSERT INTO orders (
-                    `Order ID`,
-                    `Product Name`,
-                    `Category`,
-                    `Purchase Date`,
-                    `Amount (USD)`,
-                    `Quantity`,
-                    `Payment Method`,
-                    `Savings (USD)`,
-                    `Bank Name`,
-                    `Card Type`
-                )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                """,
-                (
-                    last_order_id,
-                    product['name'],
-                    product['category'],
-                    current_date,
-                    item['amount'],
-                    item['quantity'],
-                    payment_method,
-                    10,
-                    None,
-                    None
-                )
-            )
-
-        formatted_date = current_date.strftime("%Y-%m-%d")
-
-        mycursor.execute(
-            """
-            UPDATE budget
-            SET spend_amount = spend_amount + %s
-            WHERE user_id = 1 AND valid_till >= %s
-            """,
-            (total_amount, formatted_date)
+        cart = validate_cart(
+            data.get("cartItems"),
+            PRODUCTS,
         )
 
-        # Commit all order and budget changes together.
-        mydb.commit()
+    except ValueError as error:
+        return jsonify({
+            "error": str(error)
+        }), 400
+
+    # Current application uses a demo user.
+    user_id = 1
+
+    try:
+        response, replayed = execute_checkout(
+            checkout_id=checkout_id,
+            user_id=user_id,
+            payment_method=payment_method,
+            validated_cart=cart,
+        )
+
+    except CheckoutConflictError as error:
+        return jsonify({
+            "error": str(error),
+            "code": "CHECKOUT_CONFLICT",
+        }), 409
+
+    except CheckoutBusyError as error:
+        return jsonify({
+            "error": str(error),
+            "code": "CHECKOUT_BUSY",
+        }), 503
 
     except Exception:
-        if mydb is not None:
-            mydb.rollback()
-
         app.logger.exception("Checkout failed")
 
-        return jsonify({'error': 'Checkout failed. Please try again.'}), 500
+        return jsonify({
+            "error": (
+                "Checkout could not be confirmed. "
+                "Retry using the same checkout ID."
+            ),
+            "code": "CHECKOUT_UNCONFIRMED",
+        }), 500
 
-    finally:
-        if lock_acquired and mycursor is not None:
-            try:
-                mycursor.execute(
-                    "SELECT RELEASE_LOCK('hackonamazon_order_id_lock')"
-                )
-                mycursor.fetchone()
-            except Exception:
-                app.logger.exception("Unable to release order ID lock")
+    # Never send another notification for a replay.
+    if not replayed:
+        try:
+            check_budget_limit(user_id)
 
-        if mycursor is not None:
-            mycursor.close()
-
-        if mydb is not None:
-            mydb.close()
-
-    # Notifications happen after the transaction has committed.
-    try:
-        check_budget_limit(1)
-    except Exception:
-        app.logger.exception("Budget notification failed after checkout")
+        except Exception:
+            app.logger.exception(
+                "Budget notification failed after checkout"
+            )
 
     return jsonify({
-        'message': 'checkout successful',
-        'total_amount': total_amount
+        **response,
+        "replayed": replayed,
     }), 200
+
 
 
 if __name__ == '__main__':
